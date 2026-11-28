@@ -318,6 +318,29 @@ a.td-contact:hover { transform: translateY(-3px); }
 .td-contact p { color: var(--muted-foreground); margin-top: 0.35rem; }
 
 .td-note { text-align: center; color: var(--muted-foreground); font-size: 0.95rem; margin-top: 1.5rem; }
+.td-note a, .td-inline-link { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.td-card__title { color: var(--primary-deep); font-size: 1.2rem; font-weight: 700; margin-top: 0.9rem; }
+
+/* FAQ (native details/summary, works without JS) */
+.td-faq-list { display: grid; gap: 0.75rem; margin-top: 2rem; }
+.td-faq { padding: 0; box-shadow: none; }
+.td-faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 1.25rem;
+  color: var(--primary-deep);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.td-faq summary::-webkit-details-marker { display: none; }
+.td-faq summary::after { content: "+"; color: var(--primary); font-size: 1.4rem; line-height: 1; }
+.td-faq[open] summary::after { content: "−"; }
+.td-faq p { padding: 0 1.25rem 1.2rem; color: var(--muted-foreground); line-height: 1.7; }
+.td-faq summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: var(--radius); }
 
 /* Keyboard focus for everything new */
 .td-header a:focus-visible, .td-menu-btn:focus-visible, .td-footer a:focus-visible,

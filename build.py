@@ -6,6 +6,8 @@ shared <head>, header menu, footer and WhatsApp button, and writes
 <folder>/index.html. Destination cards come from the DESTINATIONS list below.
 Vercel serves the generated HTML as-is (no build step on Vercel).
 """
+import datetime
+import hashlib
 import json
 import os
 from html import escape
@@ -19,26 +21,34 @@ PHONE_INTL = "972583210148"
 EMAIL = "a0583210148@gmail.com"
 GOOGLE_REVIEW = "https://g.page/r/CWj-uxINh2JdEAI/review"
 OG_IMAGE = SITE + "/assets/og-image.png"
+# Google Search Console HTML-tag verification codes (add new ones here).
+GOOGLE_VERIFICATION = ["7ME-5ucrADBLRziH-3HPLdJvumnlnYWjXZVPeO7KJRw"]
+LASTMOD_FILE = os.path.join(ROOT, "_src", "lastmod.json")
 YEAR = 2026
 
 # ---------------------------------------------------------------- pages
 # path: URL path ("/" or "/שם"); out: output file relative to ROOT
+# nav: label in the header menu and footer; footer_nav: footer only.
+# crumb: breadcrumb name for structured data (defaults to nav).
 PAGES = [
     dict(name="home", path="/", out="index.html", nav="בית",
-         title="ציוני דרך | סוכנות נסיעות לקברי צדיקים",
-         description="ציוני דרך – סוכנות נסיעות לקברי צדיקים באירופה ובכל העולם: אומן, ליז'ענסק, קרעסטיר ועוד. טיסות, לינה והסעות מהשדה ליחידים ולקבוצות. סוכנות הנסיעות של שמעון אולמן, טל' 058-3210-148"),
+         title="ציוני דרך טיסות – נסיעות לקברי צדיקים | שמעון אולמן, סוכן נסיעות",
+         description="ציוני דרך – סוכנות הנסיעות של שמעון אולמן: טיסות לאומן, לליז'ענסק, לקרעסטיר ולקברי צדיקים באירופה ובכל העולם, כולל לינה והסעות מהשדה, ליחידים ולקבוצות. טל' 058-3210-148"),
     dict(name="destinations", path="/יעדים", nav="יעדים",
-         title="יעדים – נסיעות לקברי צדיקים באירופה ובעולם | ציוני דרך",
-         description="נסיעות לקברי צדיקים באוקראינה, פולין, הונגריה, צ'כיה, ארה\"ב ולכל יעד אחר בעולם. טיסות, לינה והסעות מסודרות עם ציוני דרך."),
+         title="טיסות ונסיעות לקברי צדיקים – כל היעדים | ציוני דרך",
+         description="טיסות ונסיעות לקברי צדיקים באוקראינה, פולין, הונגריה, צ'כיה, ארה\"ב ולכל יעד אחר בעולם: אומן, ברסלב, ליז'ענסק, קרעסטיר, פראג ועוד. ציוני דרך – שמעון אולמן."),
     dict(name="services", path="/שירותים", nav="שירותים",
-         title="השירותים שלנו – טיסות, לינה והסעות | ציוני דרך",
-         description="ציוני דרך דואגים לכל הנסיעה: כרטיסי טיסה לכל יעד, לינה קרובה לציון, הסעות משדה התעופה וארגון נסיעות לקבוצות."),
-    dict(name="luach", path="/שבת-חנוכה", nav="לוח טיסות",
+         title="טיסות, לינה והסעות לקברי צדיקים | ציוני דרך סוכנות נסיעות",
+         description="ציוני דרך סוכנות נסיעות דואגת לכל הנסיעה: כרטיסי טיסה לכל יעד באירופה ובעולם, לינה קרובה לציון, הסעות משדה התעופה וארגון נסיעות לקבוצות."),
+    dict(name="uman", path="/טיסות-לאומן", footer_nav="טיסות לאומן",
+         title="טיסות לאומן – טיסה, הסעה ולינה לציון רבי נחמן | ציוני דרך",
+         description="טיסות לאומן עם ציוני דרך: טיסות לקישינב ולבוקרשט, הסעה יבשתית לאומן ולינה ליד הציון של רבי נחמן מברסלב. לשבתות ולייארצייטים. שמעון אולמן, טל' 058-3210-148"),
+    dict(name="luach", path="/שבת-חנוכה", nav="לוח טיסות", crumb="לוח טיסות לשבת חנוכה",
          title="שבת חנוכה באומן תשפ\"ז – לוח טיסות | ציוני דרך",
          description="שבת חנוכה באומן תשפ\"ז: לוח טיסות הלוך וחזור לשבת חנוכה באומן דרך קישינב ובוקרשט, מחירים ופרטי כבודה. ציוני דרך, טל' 058-3210-148"),
     dict(name="contact", path="/צור-קשר", nav="צור קשר",
-         title="צור קשר | ציוני דרך – נסיעות לקברי צדיקים",
-         description="דברו עם ציוני דרך: טלפון 058-3210-148, וואטסאפ ומייל. נשמח לתכנן איתכם את הנסיעה הבאה לקברי צדיקים."),
+         title="צור קשר – ציוני דרך, שמעון אולמן סוכן נסיעות | 058-3210-148",
+         description="דברו עם ציוני דרך – שמעון אולמן, סוכן נסיעות לקברי צדיקים: טלפון 058-3210-148, וואטסאפ ומייל. נשמח לתכנן איתכם את הנסיעה הבאה."),
     dict(name="404", path="/404", out="404.html", nav=None, noindex=True,
          title="הדף לא נמצא | ציוני דרך",
          description="הדף שחיפשתם לא נמצא באתר ציוני דרך."),
@@ -155,12 +165,13 @@ def header(active_path):
 
 
 def footer():
-    nav = "\n".join(f'<li><a href="{p["path"]}">{p["nav"]}</a></li>' for p in PAGES if p.get("nav"))
+    nav = "\n".join(f'<li><a href="{p["path"]}">{p.get("nav") or p["footer_nav"]}</a></li>'
+                    for p in PAGES if p.get("nav") or p.get("footer_nav"))
     return f'''<footer class="td-footer">
   <div class="td-footer__inner">
     <div class="td-footer__brand">
       <strong>ציוני דרך</strong>
-      <p>סוכנות נסיעות לקברי צדיקים באירופה ובכל העולם. טיסות, לינה והסעות – כדי שאתם תתפנו לתפילה.</p>
+      <p>סוכנות הנסיעות של שמעון אולמן – טיסות, לינה והסעות לקברי צדיקים באירופה ובכל העולם, כדי שאתם תתפנו לתפילה.</p>
     </div>
     <div>
       <h2>ניווט</h2>
@@ -214,18 +225,71 @@ PARALLAX_JS = """<script>
 })();
 </script>"""
 
+PERSON_ID = SITE + "/#shimon-ullman"
+AGENCY_ID = SITE + "/#agency"
+WEBSITE_ID = SITE + "/#website"
+
 AGENCY_LD = {
-    "@context": "https://schema.org", "@type": "TravelAgency", "@id": SITE + "/#agency",
+    "@type": "TravelAgency", "@id": AGENCY_ID,
     "name": "ציוני דרך", "slogan": "פשוט להגיע לצדיקים", "url": SITE + "/",
+    "logo": SITE + "/favicon.png", "image": OG_IMAGE,
     "telephone": "+972-58-321-0148", "email": EMAIL, "areaServed": "ישראל",
-    "founder": {"@type": "Person", "name": "שמעון אולמן"},
-    "alternateName": ["ציוני דרך פשוט להגיע לצדיקים", "ציוני דרך שמעון אולמן", "שמעון אולמן סוכן נסיעות",
-                      "ציוני דרך סוכנות נסיעות", "ציוני דרך נסיעות לקברי צדיקים"],
+    "founder": {"@id": PERSON_ID},
+    "alternateName": ["ציוני דרך טיסות", "ציוני דרך נסיעות", "ציוני דרך סוכנות נסיעות",
+                      "ציוני דרך שמעון אולמן", "ציוני דרך פשוט להגיע לצדיקים",
+                      "ציוני דרך נסיעות לקברי צדיקים", "ציוני דרך טיסות לקברי צדיקים",
+                      "שמעון אולמן סוכן נסיעות"],
     "address": {"@type": "PostalAddress", "addressCountry": "IL"},
     "sameAs": [GOOGLE_REVIEW],
-    "knowsAbout": ["נסיעות מאורגנות לקברי צדיקים", "טיסות לקברי צדיקים", "נסיעה לאומן",
-                   "נסיעה לליז'ענסק", "נסיעה לקרעסטיר", "קברי צדיקים באירופה"],
+    "knowsAbout": ["טיסות לקברי צדיקים", "נסיעות לקברי צדיקים", "טיסות לאומן", "נסיעה לאומן",
+                   "טיסות לאירופה", "נסיעה לליז'ענסק", "נסיעה לקרעסטיר", "קברי צדיקים באירופה"],
 }
+PERSON_LD = {
+    "@type": "Person", "@id": PERSON_ID, "name": "שמעון אולמן",
+    "jobTitle": "סוכן נסיעות", "telephone": "+972-58-321-0148",
+    "worksFor": {"@id": AGENCY_ID},
+}
+WEBSITE_LD = {
+    "@type": "WebSite", "@id": WEBSITE_ID, "url": SITE + "/", "name": "ציוני דרך",
+    "alternateName": ["ציוני דרך טיסות", "ציוני דרך סוכנות נסיעות"],
+    "inLanguage": "he-IL", "publisher": {"@id": AGENCY_ID},
+}
+
+# Questions shown on the Uman page and published as FAQ structured data.
+UMAN_FAQ = [
+    ("איך טסים לאומן?",
+     "לאומן עצמה אין טיסות ישירות. טסים לשדה תעופה קרוב – בדרך כלל קישינב או בוקרשט – וממשיכים בנסיעה יבשתית עד אומן. אנחנו מתאמים את הטיסה ואת הנסיעה."),
+    ("עם אילו חברות תעופה טסים?",
+     "בלוחות הטיסות שלנו מופיעות טיסות של אל על, הייסקי, פליי וואן, סקיי אפ, וויז אייר ועוד – לפי התאריך והיעד."),
+    ("אפשר להזמין דרככם גם הסעה מהשדה ולינה?",
+     "כן. אנחנו מארגנים הסעות משדה התעופה ועד הציון, ולינה במלונות ובדירות קרובים לציון."),
+    ("יש טיסות לשבתות ולייארצייטים?",
+     "כן. אנחנו מפרסמים לוחות טיסות מיוחדים לשבתות ולייארצייטים, וגם מארגנים נסיעות בתאריכים אחרים לפי בקשה."),
+]
+
+
+def faq_html(items):
+    return "\n".join(f'<details class="td-card td-faq"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
+                     for q, a in items)
+
+
+def structured_data(page):
+    graph = [WEBSITE_LD, AGENCY_LD, PERSON_LD] if page["name"] == "home" else []
+    if page["path"] != "/":
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ציוני דרך", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2,
+             "name": page.get("crumb") or page.get("nav") or page.get("footer_nav"),
+             "item": abs_url(page["path"])}]})
+    if page["name"] == "uman":
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in UMAN_FAQ]})
+    if not graph:
+        return ""
+    return ('<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+            + "</script>\n")
 
 
 def abs_url(path):
@@ -237,9 +301,8 @@ def render(page, body):
     t, d = escape(page["title"]), escape(page["description"])
     robots = '<meta name="robots" content="noindex">\n' if page.get("noindex") else ""
     canonical = "" if page.get("noindex") else f'<link rel="canonical" href="{url}">\n'
-    ld = ""
-    if page["name"] == "home":
-        ld = ('<script type="application/ld+json">' + json.dumps(AGENCY_LD, ensure_ascii=False) + "</script>\n")
+    ld = "" if page.get("noindex") else structured_data(page)
+    verify = "".join(f'<meta name="google-site-verification" content="{v}">\n' for v in GOOGLE_VERIFICATION)
     preload = '<link rel="preload" as="image" href="/assets/banner-hero.webp">\n' if "banner-hero" in body else ""
     scripts = MENU_JS + ("\n" + PARALLAX_JS if "hero-parallax" in body else "")
     return f"""<!DOCTYPE html>
@@ -249,8 +312,7 @@ def render(page, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta name="google-site-verification" content="7ME-5ucrADBLRziH-3HPLdJvumnlnYWjXZVPeO7KJRw">
-{robots}<meta property="og:title" content="{t}">
+{verify}{robots}<meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
@@ -283,6 +345,9 @@ def render(page, body):
 
 
 def build():
+    lastmod = json.load(open(LASTMOD_FILE, encoding="utf-8")) if os.path.exists(LASTMOD_FILE) else {}
+    today = datetime.date.today().isoformat()
+    changed = []
     for page in PAGES:
         body = open(os.path.join(SRC, page["name"] + ".html"), encoding="utf-8").read()
         body = (body.replace("{{DESTINATIONS_ALL}}", destinations_all())
@@ -291,21 +356,35 @@ def build():
                     .replace("{{EMAIL}}", EMAIL)
                     .replace("{{GOOGLE_REVIEW}}", GOOGLE_REVIEW)
                     .replace("{{WA}}", escape(wa_link()))
-                    .replace("{{WA_SVG}}", WA_SVG))
+                    .replace("{{WA_SVG}}", WA_SVG)
+                    .replace("{{UMAN_FAQ}}", faq_html(UMAN_FAQ)))
         for name, paths in ICONS.items():
             body = body.replace("{{ICON_" + name.upper() + "}}", icon(paths))
         out = page.get("out") or page["path"].strip("/") + "/index.html"
         path = os.path.join(ROOT, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        html = render(page, body)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(render(page, body))
+            f.write(html)
+        if not page.get("noindex"):
+            digest = hashlib.sha256(html.encode("utf-8")).hexdigest()
+            entry = lastmod.get(page["path"])
+            if not entry or entry["hash"] != digest:
+                lastmod[page["path"]] = {"hash": digest, "date": today}
+                changed.append(abs_url(page["path"]))
         print("built", out)
 
-    urls = [abs_url(p["path"]) for p in PAGES if not p.get("noindex")]
+    # Sitemap lists every indexable page with the date its HTML last changed,
+    # so search engines know what to recrawl. Removed pages drop out.
+    live = [p["path"] for p in PAGES if not p.get("noindex")]
+    lastmod = {k: v for k, v in lastmod.items() if k in live}
+    with open(LASTMOD_FILE, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(lastmod, f, ensure_ascii=False, indent=2, sort_keys=True)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.writelines(f"<url><loc>{u}</loc></url>\n" for u in urls)
+        f.writelines(f"<url><loc>{abs_url(p)}</loc><lastmod>{lastmod[p]['date']}</lastmod></url>\n" for p in live)
         f.write("</urlset>\n")
+    print("changed pages:", len(changed))
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
