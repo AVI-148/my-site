@@ -40,9 +40,6 @@ PAGES = [
     dict(name="services", path="/שירותים", nav="שירותים",
          title="טיסות, לינה והסעות לקברי צדיקים | ציוני דרך סוכנות נסיעות",
          description="ציוני דרך סוכנות נסיעות דואגת לכל הנסיעה: כרטיסי טיסה לכל יעד באירופה ובעולם, לינה קרובה לציון, הסעות משדה התעופה וארגון נסיעות לקבוצות."),
-    dict(name="uman", path="/טיסות-לאומן", footer_nav="טיסות לאומן",
-         title="טיסות לאומן – טיסה, הסעה ולינה לציון רבי נחמן | ציוני דרך",
-         description="טיסות לאומן עם ציוני דרך: טיסות לקישינב ולבוקרשט, הסעה יבשתית לאומן ולינה ליד הציון של רבי נחמן מברסלב. לשבתות ולייארצייטים. שמעון אולמן, טל' 058-3210-148"),
     dict(name="luach", path="/שבת-חנוכה", nav="לוח טיסות", crumb="לוח טיסות לשבת חנוכה",
          title="שבת חנוכה באומן תשפ\"ז – לוח טיסות | ציוני דרך",
          description="שבת חנוכה באומן תשפ\"ז: לוח טיסות הלוך וחזור לשבת חנוכה באומן דרך קישינב ובוקרשט, מחירים ופרטי כבודה. ציוני דרך, טל' 058-3210-148"),
@@ -55,28 +52,40 @@ PAGES = [
 ]
 
 # ---------------------------------------------------------------- destinations
-# Draft list – confirm with the business which destinations to show.
+# (city, tzadik, popular-on-home, hilula date, short description)
+# Popular ones also appear on the home page (7 + "more" card).
 DESTINATIONS = [
     ("אוקראינה", [
-        ("אומן", "רבי נחמן מברסלב", True),
-        ("מז'יבוז'", "הבעל שם טוב", True),
-        ("ברסלב", "רבי נתן מברסלב", False),
-        ("ברדיטשוב", "רבי לוי יצחק מברדיטשוב", True),
-        ("אניפולי", "רבי זושא מאניפולי והמגיד ממזריטש", False),
+        ("אומן", "רבי נחמן מברסלב", True, "י\"ח בתשרי",
+         "ציונו של רבי נחמן מברסלב, מחבר \"ליקוטי מוהר\"ן\". אלפים מגיעים לאומן לאורך כל השנה – לשבתות, לימי הילולא ובמיוחד לראש השנה."),
+        ("מז'יבוז'", "הבעל שם טוב", True, "ו' בסיון (חג השבועות)",
+         "ציונו של הבעל שם טוב הקדוש, מייסד תנועת החסידות. בבית העלמין שוכבים גם נכדו רבי ברוך ממז'יבוז' והרבי מאפטא, בעל \"אוהב ישראל\"."),
+        ("ברסלב", "רבי נתן מברסלב", False, "י' בטבת",
+         "ציונו של רבי נתן מברסלב (מוהרנ\"ת), תלמידו המובהק של רבי נחמן, שכתב והפיץ את תורתו ומחבר \"ליקוטי הלכות\"."),
+        ("ברדיטשוב", "רבי לוי יצחק מברדיטשוב", True, "כ\"ה בתשרי",
+         "ציונו של רבי לוי יצחק מברדיטשוב, בעל \"קדושת לוי\", הידוע כ\"סנגורם של ישראל\"."),
+        ("אניפולי", "רבי זושא מאניפולי והמגיד ממזריטש", False, "רבי זושא – ב' בשבט · המגיד – י\"ט בכסלו",
+         "באניפולי טמונים המגיד ממזריטש, תלמידו וממשיך דרכו של הבעל שם טוב, ורבי זושא מאניפולי, מגדולי תלמידיו."),
     ]),
     ("פולין", [
-        ("ליז'ענסק", "רבי אלימלך מליז'ענסק", True),
-        ("קרקוב", "הרמ\"א", False),
-        ("לובלין", "החוזה מלובלין", False),
+        ("ליז'ענסק", "רבי אלימלך מליז'ענסק", True, "כ\"א באדר",
+         "ציונו של רבי אלימלך מליז'ענסק, בעל \"נועם אלימלך\", מגדולי תלמידי המגיד ממזריטש. ביום ההילולא מגיעים לציון אלפים."),
+        ("קרקוב", "הרמ\"א", False, "ל\"ג בעומר",
+         "ציונו של רבי משה איסרליש – הרמ\"א, בעל ההגהות על השולחן ערוך, בבית העלמין העתיק שליד בית הכנסת הרמ\"א."),
+        ("לובלין", "החוזה מלובלין", False, "ט' באב",
+         "ציונו של רבי יעקב יצחק הורוביץ – החוזה מלובלין, מגדולי מנהיגי החסידות בפולין."),
     ]),
     ("הונגריה", [
-        ("קרעסטיר", "רבי ישעיה מקרעסטיר", True),
+        ("קרעסטיר", "רבי ישעיה מקרעסטיר", True, "ג' באייר",
+         "ציונו של רבי ישעיה שטיינר מקרעסטיר, שנודע בהכנסת האורחים שלו. רבים פוקדים את ציונו ובמיוחד ביום ההילולא."),
     ]),
     ("צ'כיה", [
-        ("פראג", "המהר\"ל מפראג", True),
+        ("פראג", "המהר\"ל מפראג", True, "י\"ח באלול",
+         "ציונו של רבי יהודה ליווא – המהר\"ל מפראג, בבית העלמין היהודי העתיק בעיר."),
     ]),
     ("ארצות הברית", [
-        ("ניו יורק", "האוהל – ציון הרבי מליובאוויטש", True),
+        ("ניו יורק", "האוהל – ציון הרבי מליובאוויטש", True, "ג' בתמוז",
+         "האוהל בקווינס, ציונו של הרבי מליובאוויטש, ולצידו ציון חותנו – הרבי הקודם מליובאוויטש."),
     ]),
 ]
 
@@ -113,12 +122,16 @@ def wa_link(text=None):
 
 
 # ---------------------------------------------------------------- partials
-def dest_card(city, tzadik, country):
+def dest_card(city, tzadik, country, hilula=None, about=None):
     msg = f"אשמח לקבל פרטים על נסיעה ל{city}"
-    return f'''<article class="td-card td-dest">
+    details = ""
+    if about:
+        details = (f'\n  <p class="td-dest__about">{escape(about)}</p>'
+                   f'\n  <p class="td-dest__hilula"><span>יום ההילולא:</span> {escape(hilula)}</p>')
+    return f'''<article class="td-card td-dest{' td-dest--full' if about else ''}">
   <span class="td-dest__country">{escape(country)}</span>
   <h3>{escape(city)}</h3>
-  <p>{escape(tzadik)}</p>
+  <p class="td-dest__tzadik">{escape(tzadik)}</p>{details}
   <a class="td-dest__link" href="{escape(wa_link(msg))}" target="_blank" rel="noopener noreferrer">לפרטים בוואטסאפ {icon(ICONS["arrow"])}</a>
 </article>'''
 
@@ -126,14 +139,14 @@ def dest_card(city, tzadik, country):
 def destinations_all():
     out = []
     for country, places in DESTINATIONS:
-        cards = "\n".join(dest_card(c, t, country) for c, t, _ in places)
+        cards = "\n".join(dest_card(c, t, country, h, a) for c, t, _, h, a in places)
         out.append(f'<section class="td-region" aria-labelledby="r-{escape(country)}">\n'
-                   f'<h2 id="r-{escape(country)}">{escape(country)}</h2>\n<div class="td-grid">\n{cards}\n</div>\n</section>')
+                   f'<h2 id="r-{escape(country)}">{escape(country)}</h2>\n<div class="td-grid td-grid--3col">\n{cards}\n</div>\n</section>')
     return "\n".join(out)
 
 
 def destinations_popular():
-    cards = [dest_card(c, t, country) for country, places in DESTINATIONS for c, t, pop in places if pop]
+    cards = [dest_card(c, t, country) for country, places in DESTINATIONS for c, t, pop, _, _ in places if pop]
     cards.append('''<a class="td-card td-dest td-dest--more" href="/יעדים">
   <h3>ועוד יעדים</h3>
   <p>אנחנו מגיעים לכל יעד באירופה ובעולם</p>
@@ -255,24 +268,6 @@ WEBSITE_LD = {
     "inLanguage": "he-IL", "publisher": {"@id": AGENCY_ID},
 }
 
-# Questions shown on the Uman page and published as FAQ structured data.
-UMAN_FAQ = [
-    ("איך טסים לאומן?",
-     "לאומן עצמה אין טיסות ישירות. טסים לשדה תעופה קרוב – בדרך כלל קישינב או בוקרשט – וממשיכים בנסיעה יבשתית עד אומן. אנחנו מתאמים את הטיסה ואת הנסיעה."),
-    ("עם אילו חברות תעופה טסים?",
-     "בלוחות הטיסות שלנו מופיעות טיסות של אל על, הייסקי, פליי וואן, סקיי אפ, וויז אייר ועוד – לפי התאריך והיעד."),
-    ("אפשר להזמין דרככם גם הסעה מהשדה ולינה?",
-     "כן. אנחנו מארגנים הסעות משדה התעופה ועד הציון, ולינה במלונות ובדירות קרובים לציון."),
-    ("יש טיסות לשבתות ולייארצייטים?",
-     "כן. אנחנו מפרסמים לוחות טיסות מיוחדים לשבתות ולייארצייטים, וגם מארגנים נסיעות בתאריכים אחרים לפי בקשה."),
-]
-
-
-def faq_html(items):
-    return "\n".join(f'<details class="td-card td-faq"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
-                     for q, a in items)
-
-
 def structured_data(page):
     graph = [WEBSITE_LD, AGENCY_LD, PERSON_LD] if page["name"] == "home" else []
     if page["path"] != "/":
@@ -281,10 +276,6 @@ def structured_data(page):
             {"@type": "ListItem", "position": 2,
              "name": page.get("crumb") or page.get("nav") or page.get("footer_nav"),
              "item": abs_url(page["path"])}]})
-    if page["name"] == "uman":
-        graph.append({"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in UMAN_FAQ]})
     if not graph:
         return ""
     return ('<script type="application/ld+json">'
@@ -356,8 +347,7 @@ def build():
                     .replace("{{EMAIL}}", EMAIL)
                     .replace("{{GOOGLE_REVIEW}}", GOOGLE_REVIEW)
                     .replace("{{WA}}", escape(wa_link()))
-                    .replace("{{WA_SVG}}", WA_SVG)
-                    .replace("{{UMAN_FAQ}}", faq_html(UMAN_FAQ)))
+                    .replace("{{WA_SVG}}", WA_SVG))
         for name, paths in ICONS.items():
             body = body.replace("{{ICON_" + name.upper() + "}}", icon(paths))
         out = page.get("out") or page["path"].strip("/") + "/index.html"
