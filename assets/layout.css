@@ -31,7 +31,7 @@
   text-decoration: none;
   margin-inline-end: auto;
 }
-.td-brand img { width: 40px; height: 40px; border-radius: 10px; }
+.td-brand img { width: 40px; height: 40px; border-radius: 50%; }
 .td-brand strong { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
 .td-brand small { display: block; font-size: 0.78rem; color: var(--muted-foreground); }
 .td-nav { display: flex; align-items: center; gap: 0.25rem; }
