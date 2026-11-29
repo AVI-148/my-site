@@ -166,7 +166,7 @@ def header(active_path):
     return f'''<header class="td-header">
   <div class="td-header__inner">
     <a class="td-brand" href="/" aria-label="ציוני דרך – לדף הבית">
-      <img src="/favicon.png" alt="" width="40" height="40">
+      <img src="/assets/icons/favicon-96.png" alt="" width="40" height="40">
       <span><strong>ציוני דרך</strong><small>פשוט להגיע לצדיקים</small></span>
     </a>
     <button class="td-menu-btn" type="button" aria-expanded="false" aria-controls="td-nav" aria-label="פתיחת תפריט">{icon(ICONS["menu"])}</button>
@@ -245,7 +245,7 @@ WEBSITE_ID = SITE + "/#website"
 AGENCY_LD = {
     "@type": "TravelAgency", "@id": AGENCY_ID,
     "name": "ציוני דרך", "slogan": "פשוט להגיע לצדיקים", "url": SITE + "/",
-    "logo": SITE + "/favicon.png", "image": OG_IMAGE,
+    "logo": SITE + "/assets/icons/icon-192.png", "image": OG_IMAGE,
     "telephone": "+972-58-321-0148", "email": EMAIL, "areaServed": "ישראל",
     "founder": {"@id": PERSON_ID},
     "alternateName": ["ציוני דרך טיסות", "ציוני דרך נסיעות", "ציוני דרך סוכנות נסיעות",
@@ -314,7 +314,10 @@ def render(page, body):
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{OG_IMAGE}">
-{canonical}{ld}<link rel="icon" type="image/png" href="/favicon.png">
+{canonical}{ld}<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {preload}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&amp;display=swap">
