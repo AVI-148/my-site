@@ -121,6 +121,29 @@
   .td-footer__brand p { margin-inline: auto; }
 }
 
+/* ===================== Home main heading (under the banner) ===================== */
+.td-home-title {
+  margin: 1.75rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  line-height: 1.1;
+}
+.td-home-title__brand {
+  color: var(--primary-deep);
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.td-home-title__sub {
+  color: var(--primary);
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-weight: 700;
+}
+.td-home-title + div { margin-top: 1.5rem; }
+
 /* ===================== Page building blocks ===================== */
 .td-page-hero {
   background: var(--gradient-sky);
