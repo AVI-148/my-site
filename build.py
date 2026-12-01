@@ -254,7 +254,8 @@ AGENCY_LD = {
                       "שמעון אולמן סוכן נסיעות"],
     "address": {"@type": "PostalAddress", "addressCountry": "IL"},
     # Other profiles of the same business. Only in the structured data (not shown on the page).
-    "sameAs": [GOOGLE_REVIEW, "https://www.facebook.com/profile.php?id=61597177466935"],
+    "sameAs": [GOOGLE_REVIEW, "https://www.facebook.com/profile.php?id=61597177466935",
+               "https://easy.co.il/page/10168751"],
     "knowsAbout": ["טיסות לקברי צדיקים", "נסיעות לקברי צדיקים", "טיסות לאומן", "נסיעה לאומן",
                    "טיסות לאירופה", "נסיעה לליז'ענסק", "נסיעה לקרעסטיר", "קברי צדיקים באירופה"],
 }
