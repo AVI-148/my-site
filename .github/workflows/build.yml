@@ -1,0 +1,44 @@
+# Rebuilds the site when a source file changes on main, and commits the result.
+# Vercel then publishes that commit. If the build fails, nothing is committed.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_src/pages/**"
+      - "build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Jerusalem
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python build.py
+      - name: Commit the built pages
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild site"
+          git pull --rebase origin main
+          git push origin HEAD:main
