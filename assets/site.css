@@ -86,3 +86,11 @@
 .is-flying .animate-shimmer {
   visibility: hidden;
 }
+
+/* Phones: smaller drifting clouds, so they do not hide the logo in the banner. */
+@media (max-width: 639px) {
+  .animate-cloud > div {
+    transform: scale(0.4);
+    transform-origin: left top;
+  }
+}
