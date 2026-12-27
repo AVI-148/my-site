@@ -235,6 +235,8 @@ PARALLAX_JS = """<script>
 })();
 </script>"""
 
+BANNER_JS = '<script src="/assets/banner-anim.js" defer></script>'
+
 PERSON_ID = SITE + "/#shimon-ullman"
 AGENCY_ID = SITE + "/#agency"
 WEBSITE_ID = SITE + "/#website"
@@ -294,7 +296,7 @@ def render(page, body):
     ld = "" if page.get("noindex") else structured_data(page)
     verify = "".join(f'<meta name="google-site-verification" content="{v}">\n' for v in GOOGLE_VERIFICATION)
     preload = '<link rel="preload" as="image" href="/assets/banner-hero.webp">\n' if "banner-hero" in body else ""
-    scripts = MENU_JS + ("\n" + PARALLAX_JS if "hero-parallax" in body else "")
+    scripts = MENU_JS + ("\n" + PARALLAX_JS + "\n" + BANNER_JS if "hero-parallax" in body else "")
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>

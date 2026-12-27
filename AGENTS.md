@@ -17,6 +17,7 @@ GitHub Actions מריץ את `build.py` לבד, מעדכן את דפי ה-HTML, 
 | צור קשר | `_src/pages/contact.html` |
 | כרטיסי היעדים, טלפון, מייל, תפריט, כותרת עליונה ותחתונה | `build.py` |
 | עיצוב | `assets/site.css` |
+| ההנפשה של הבאנר בדף הבית | `assets/banner-anim.js` (מצוירת לפי `banner-hero.webp`; אם מחליפים את תמונת הבאנר, ההנפשה לא תתאים) |
 
 קישור ישיר לעריכה, לדוגמה: https://github.com/AVI-148/my-site/edit/main/_src/pages/home.html
 
